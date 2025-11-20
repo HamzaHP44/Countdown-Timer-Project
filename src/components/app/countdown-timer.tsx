@@ -121,9 +121,13 @@ export default function CountdownTimer() {
 
   const isStartDisabled = (Number(minutes) <= 0 && Number(seconds) <= 0) || Number(minutes) < 0 || Number(seconds) < 0;
 
-  const handleNumericInput = (setter: (value: string) => void, value: string) => {
+  const handleNumericInput = (setter: (value: string) => void, value: string, max?: number) => {
     const numericValue = value.replace(/[^0-9]/g, '');
-    setter(numericValue);
+    if (max !== undefined && Number(numericValue) > max) {
+      setter(max.toString());
+    } else {
+      setter(numericValue);
+    }
   }
 
   return (
@@ -161,7 +165,7 @@ export default function CountdownTimer() {
                   inputMode="numeric"
                   placeholder="00"
                   value={seconds}
-                  onChange={(e) => handleNumericInput(setSeconds, e.target.value)}
+                  onChange={(e) => handleNumericInput(setSeconds, e.target.value, 59)}
                   className="w-24 h-24 text-center text-5xl font-mono"
                   aria-label="Seconds"
                 />
