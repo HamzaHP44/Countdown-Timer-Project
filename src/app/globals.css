@@ -100,7 +100,7 @@
 @layer utilities {
   @keyframes blink-red {
     50% {
-      background-color: hsl(0 90% 85% / 0.5);
+      background-color: hsl(var(--destructive) / 0.7);
     }
   }
   .time-up-blink {

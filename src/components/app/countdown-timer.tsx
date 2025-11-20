@@ -5,7 +5,7 @@ import { useState, useEffect, useRef } from "react";
 import * as Tone from "tone";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { AlertTriangle, Play, TimerIcon, TimerReset } from "lucide-react";
+import { AlertTriangle, Play, TimerIcon, TimerReset, RotateCw } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function CountdownTimer() {
@@ -18,12 +18,39 @@ export default function CountdownTimer() {
   const [showWarning, setShowWarning] = useState(false);
   
   const synth = useRef<Tone.Synth | null>(null);
+  const alarmInterval = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       synth.current = new Tone.Synth().toDestination();
     }
   }, []);
+
+  const playAlarm = () => {
+    if (synth.current) {
+      synth.current.triggerAttackRelease("C5", "0.2s", Tone.now());
+    }
+  };
+
+  const startAlarmSequence = () => {
+    let count = 0;
+    playAlarm();
+    alarmInterval.current = setInterval(() => {
+      count++;
+      if (count < 10) {
+        playAlarm();
+      } else {
+        if (alarmInterval.current) clearInterval(alarmInterval.current);
+      }
+    }, 500);
+  };
+
+  const stopAlarm = () => {
+    if (alarmInterval.current) {
+      clearInterval(alarmInterval.current);
+      alarmInterval.current = null;
+    }
+  };
 
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
@@ -45,11 +72,7 @@ export default function CountdownTimer() {
       setIsActive(false);
       setIsTimeUp(true);
       setShowWarning(false);
-      
-      if (synth.current) {
-        synth.current.triggerAttackRelease("C5", "0.2s", Tone.now());
-        synth.current.triggerAttackRelease("C5", "0.2s", Tone.now() + 0.3);
-      }
+      startAlarmSequence();
     }
 
     return () => {
@@ -65,6 +88,17 @@ export default function CountdownTimer() {
       setIsActive(true);
       setIsTimeUp(false);
       setShowWarning(false);
+      stopAlarm();
+    }
+  };
+
+  const handleStartAgain = () => {
+    if(initialTime > 0) {
+      setTimeLeft(initialTime);
+      setIsActive(true);
+      setIsTimeUp(false);
+      setShowWarning(false);
+      stopAlarm();
     }
   };
 
@@ -76,6 +110,7 @@ export default function CountdownTimer() {
     setInitialTime(0);
     setMinutes("");
     setSeconds("");
+    stopAlarm();
   };
 
   const formatTime = (timeInSeconds: number) => {
@@ -146,10 +181,19 @@ export default function CountdownTimer() {
             </div>
           )}
 
-          {!isActive ? (
+          {!isActive && !isTimeUp ? (
             <Button onClick={handleStart} disabled={isStartDisabled} size="lg" className="w-full font-bold text-lg bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg transition-all hover:scale-105">
               <Play className="mr-2" /> Start
             </Button>
+          ) : !isActive && isTimeUp ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              <Button onClick={handleStartAgain} size="lg" className="w-full font-bold text-lg bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg transition-all hover:scale-105">
+                <RotateCw className="mr-2" /> Start Again
+              </Button>
+              <Button onClick={handleReset} variant="outline" size="lg" className="w-full font-bold text-lg shadow-lg transition-all hover:scale-105">
+                <TimerReset className="mr-2" /> Reset
+              </Button>
+            </div>
           ) : (
             <Button onClick={handleReset} variant="outline" size="lg" className="w-full font-bold text-lg shadow-lg transition-all hover:scale-105">
               <TimerReset className="mr-2" /> Reset
