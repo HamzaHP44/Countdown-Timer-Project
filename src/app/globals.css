@@ -13,8 +13,8 @@
     --popover: 210 20% 98%;
     --popover-foreground: 224 71.4% 4.1%;
 
-    --primary: 275 100% 25.1%;
-    --primary-foreground: 210 20% 98%;
+    --primary: 180 80% 30%;
+    --primary-foreground: 180 20% 98%;
 
     --secondary: 220 14.3% 95.9%;
     --secondary-foreground: 224 71.4% 4.1%;
@@ -22,8 +22,8 @@
     --muted: 220 14.3% 95.9%;
     --muted-foreground: 220 8.9% 43.1%;
 
-    --accent: 284.8 100% 50%;
-    --accent-foreground: 210 20% 98%;
+    --accent: 180 90% 45%;
+    --accent-foreground: 180 20% 98%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 20% 98%;
@@ -33,7 +33,7 @@
 
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 284.8 100% 50%;
+    --ring: 180 90% 45%;
 
     --radius: 0.5rem;
     --sidebar-background: 0 0% 98%;
@@ -56,8 +56,8 @@
     --popover: 224 71.4% 4.1%;
     --popover-foreground: 210 20% 98%;
 
-    --primary: 275 100% 85%;
-    --primary-foreground: 275 100% 10%;
+    --primary: 180 80% 70%;
+    --primary-foreground: 180 100% 10%;
 
     --secondary: 215 27.9% 16.9%;
     --secondary-foreground: 210 20% 98%;
@@ -65,8 +65,8 @@
     --muted: 215 27.9% 16.9%;
     --muted-foreground: 217.9 10.6% 64.9%;
 
-    --accent: 285 100% 70%;
-    --accent-foreground: 285 100% 10%;
+    --accent: 180 90% 65%;
+    --accent-foreground: 180 100% 10%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 20% 98%;
@@ -76,7 +76,7 @@
 
     --border: 215 27.9% 16.9%;
     --input: 215 27.9% 16.9%;
-    --ring: 285 100% 70%;
+    --ring: 180 90% 65%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -105,5 +105,39 @@
   }
   .time-up-blink {
     animation: blink-red 1s infinite;
+  }
+
+  @keyframes move-forever {
+    0% {
+      transform: translate3d(-90px, 0, 0);
+    }
+    100% {
+      transform: translate3d(85px, 0, 0);
+    }
+  }
+  
+  .wave {
+    background: hsla(var(--primary) / 0.2);
+    border-radius: 1000% 1000% 0 0;
+    position: fixed;
+    width: 200%;
+    height: 12em;
+    animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+    bottom: -5em;
+    left: 0;
+    z-index: 0;
+  }
+  
+  .wave:nth-of-type(2) {
+    bottom: -6.25em;
+    animation-duration: 30s;
+    animation-direction: reverse;
+    opacity: 0.6;
+  }
+  
+  .wave:nth-of-type(3) {
+    bottom: -7.5em;
+    animation-duration: 35s;
+    opacity: 0.3;
   }
 }
