@@ -3,7 +3,6 @@
 
 import { useState, useEffect, useRef } from "react";
 import * as Tone from "tone";
-import { timeRemainingWarning } from "@/ai/flows/time-remaining-warning";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AlertTriangle, Play, TimerIcon, TimerReset } from "lucide-react";
@@ -30,20 +29,17 @@ export default function CountdownTimer() {
     let interval: NodeJS.Timeout | null = null;
 
     if (isActive && timeLeft > 0) {
-      interval = setInterval(async () => {
-        const newTimeLeft = timeLeft - 1;
-        setTimeLeft(newTimeLeft);
-        
-        try {
-          const { shouldWarn } = await timeRemainingWarning({
-            initialTime: initialTime,
-            timeRemaining: newTimeLeft,
-          });
-          setShowWarning(shouldWarn);
-        } catch (error) {
-          console.error("AI warning check failed:", error);
-        }
-
+      interval = setInterval(() => {
+        setTimeLeft((prevTime) => {
+          const newTimeLeft = prevTime - 1;
+          
+          if (initialTime > 0) {
+            const shouldWarn = newTimeLeft / initialTime <= 0.2;
+            setShowWarning(shouldWarn);
+          }
+          
+          return newTimeLeft;
+        });
       }, 1000);
     } else if (timeLeft === 0 && isActive) {
       setIsActive(false);
