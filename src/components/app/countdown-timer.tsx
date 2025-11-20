@@ -130,6 +130,12 @@ export default function CountdownTimer() {
     }
   }
 
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Enter' && !isStartDisabled) {
+      handleStart();
+    }
+  };
+
   return (
     <>
       {isTimeUp && <div className="time-up-blink fixed inset-0 z-50 pointer-events-none" />}
@@ -143,7 +149,7 @@ export default function CountdownTimer() {
         </CardHeader>
         <CardContent className="flex flex-col items-center gap-6">
           {!isActive && !isTimeUp ? (
-            <div className="flex items-center gap-2 sm:gap-4">
+            <div className="flex items-center gap-2 sm:gap-4" onKeyDown={handleKeyDown}>
               <div className="flex flex-col items-center">
                 <Input
                   type="text"
