@@ -37,7 +37,7 @@ export default function CountdownTimer() {
     playAlarm();
     alarmInterval.current = setInterval(() => {
       count++;
-      if (count < 10) {
+      if (count < 20) {
         playAlarm();
       } else {
         if (alarmInterval.current) clearInterval(alarmInterval.current);
